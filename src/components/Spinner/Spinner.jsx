@@ -1,0 +1,10 @@
+import "./Spinner.css";
+
+export const Spinner = ({ label = "Cargando..." }) => {
+  return (
+    <div className="spinner-wrap" role="status" aria-live="polite">
+      <span className="spinner" aria-hidden="true" />
+      <span className="spinner-label">{label}</span>
+    </div>
+  );
+};

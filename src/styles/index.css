@@ -1,0 +1,486 @@
+/* los colores y medidas los dejo aca para no repetirlos */
+:root {
+  --color-bg: #0a0a12;
+  --color-surface: #15122a;
+  --color-surface-2: #1b1733;
+  --color-text: #e9e7f7;
+  --color-muted: #8d88a8;
+  --color-accent: #00e5ff;
+  --color-accent-soft: rgba(0, 229, 255, 0.12);
+  --color-magenta: #ff2e88;
+  --color-border: rgba(0, 229, 255, 0.18);
+  --color-border-soft: rgba(233, 231, 247, 0.1);
+  --color-success: #2ee6a8;
+  --color-success-soft: rgba(46, 230, 168, 0.12);
+  --color-error: #ff4d6d;
+  --color-error-soft: rgba(255, 77, 109, 0.14);
+
+  --font-display: "Chakra Petch", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius: 2px;
+  /* el corte en diagonal arriba a la derecha y abajo a la izquierda */
+  --clip-panel: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+  --clip-card: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+  --clip-btn: polygon(
+    0 0,
+    calc(100% - 9px) 0,
+    100% 9px,
+    100% 100%,
+    9px 100%,
+    0 calc(100% - 9px)
+  );
+  --clip-chip: polygon(
+    0 0,
+    calc(100% - 6px) 0,
+    100% 6px,
+    100% 100%,
+    6px 100%,
+    0 calc(100% - 6px)
+  );
+
+  /* el resplandor va con filter porque el clip-path le corta la box-shadow */
+  --glow-cyan: drop-shadow(0 0 10px rgba(0, 229, 255, 0.45));
+  --glow-magenta: drop-shadow(0 0 10px rgba(255, 46, 136, 0.45));
+  --container: 1200px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --header-h: 60px;
+
+  color-scheme: dark;
+}
+
+/* estilos base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* la grilla y las lineas finitas son solo gradientes, no hay imagenes */
+  background-color: var(--color-bg);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 229, 255, 0.035) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(0, 229, 255, 0.022) 0 1px,
+      transparent 1px 52px
+    );
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* el bordecito que se ve cuando navegas con el tab */
+/* lo que esta recortado con clip-path usa un anillo interno, mas abajo */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.site-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 4rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+/* la segunda mitad del nombre en magenta, lo usan el header, el pie y el login */
+.logo-glyph {
+  color: var(--color-magenta);
+}
+
+/* los numeros y los ids siempre en monoespaciada */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  clip-path: var(--clip-btn);
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* en los botones el anillo va doble asi se ve igual sobre cian o sobre oscuro */
+.btn:focus-visible {
+  box-shadow:
+    inset 0 0 0 2px #06060d,
+    inset 0 0 0 4px var(--color-accent);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #06060d;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #5cf0ff;
+  filter: var(--glow-cyan);
+}
+
+.btn-dark {
+  background: var(--color-surface-2);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: var(--color-accent);
+  color: #06060d;
+  filter: var(--glow-cyan);
+}
+
+.btn-outline {
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  filter: var(--glow-cyan);
+}
+
+.btn-ghost {
+  color: var(--color-muted);
+  padding-inline: 0.75rem;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+/* el magenta lo reservo para lo que borra o cancela */
+.btn-danger {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--color-error);
+  color: #06060d;
+  filter: var(--glow-magenta);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* formularios */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  background: #100d22;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input:hover {
+  border-color: var(--color-border);
+}
+
+/* los inputs no van recortados asi la sombra del foco se ve entera */
+.input:focus-visible {
+  border-color: var(--color-accent);
+  outline-offset: 0;
+  box-shadow: 0 0 0 1px var(--color-accent), 0 0 14px -2px rgba(0, 229, 255, 0.55);
+}
+
+textarea.input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field-error {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-error);
+}
+
+/* los avisos de error y de ok, con un icono de texto asi no es solo el color */
+.alert {
+  padding: 0.85rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  clip-path: var(--clip-chip);
+  font-size: 0.925rem;
+  margin-bottom: 1rem;
+}
+
+.alert::before {
+  margin-right: 0.5rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.alert-error {
+  background: var(--color-error-soft);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.alert-error::before {
+  content: "[!]";
+}
+
+.alert-success {
+  background: var(--color-success-soft);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.alert-success::before {
+  content: "[ok]";
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  clip-path: var(--clip-chip);
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-border);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* el cartelito con el estado de la orden */
+/* le pongo un punto adelante asi no se distingue solo por el color */
+.status {
+  display: inline-flex;
+  padding: 0.2rem 0.6rem;
+  clip-path: var(--clip-chip);
+  background: var(--color-success-soft);
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status::before {
+  content: "+ ";
+  white-space: pre;
+}
+
+.status-cancelada {
+  background: var(--color-error-soft);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.status-cancelada::before {
+  content: "x ";
+}
+
+/* le cambio los colores a los toast */
+:root {
+  --toastify-color-success: var(--color-success);
+  --toastify-color-error: var(--color-error);
+  --toastify-color-warning: var(--color-magenta);
+  --toastify-color-info: var(--color-accent);
+  --toastify-font-family: var(--font-sans);
+  --toastify-color-dark: var(--color-surface-2);
+  --toastify-text-color-dark: var(--color-text);
+}
+
+/* si el usuario pidio menos animaciones las apagamos */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

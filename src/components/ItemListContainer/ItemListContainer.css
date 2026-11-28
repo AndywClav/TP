@@ -1,0 +1,26 @@
+.catalog-header {
+  max-width: 640px;
+  margin-bottom: 2rem;
+}
+
+.catalog-header h1 {
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.catalog-header-row {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.catalog-header-row h2 {
+  margin: 0;
+}

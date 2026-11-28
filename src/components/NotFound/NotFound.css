@@ -1,0 +1,54 @@
+.not-found {
+  display: grid;
+  place-items: center;
+  padding: 3rem 0;
+}
+
+.not-found-screen {
+  max-width: 520px;
+  width: 100%;
+  padding: 2.5rem 1.75rem;
+  text-align: center;
+  background-color: var(--color-surface);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 229, 255, 0.06) 0 1px,
+    transparent 1px 4px
+  );
+  border: 1px solid var(--color-border);
+  clip-path: var(--clip-panel);
+}
+
+/* el 404 queda corrido en magenta como si fallara la pantalla */
+.not-found-code {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 16vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  text-shadow:
+    3px 0 0 rgba(255, 46, 136, 0.7),
+    -3px 0 0 rgba(0, 229, 255, 0.4);
+  margin-bottom: 0.75rem;
+}
+
+.not-found-line {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-error);
+  margin-bottom: 1rem;
+}
+
+.not-found-title {
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.not-found .btn {
+  margin-top: 0.5rem;
+}
