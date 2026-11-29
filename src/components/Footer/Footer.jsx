@@ -56,7 +56,6 @@ export const Footer = () => {
 
       <div className="footer-bottom">
         <p className="mono">© {year} NEONDROP</p>
-        <Link to="/admin">Acceso administración</Link>
       </div>
     </footer>
   );
